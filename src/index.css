@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #f6f9fc;
+    color: #0f172a;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle engineering grid background for bright mathematical canvas */
+.math-grid-bg {
+  background-color: #f6f9fc;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(37, 99, 235, 0.06), transparent 36%),
+    radial-gradient(circle at 88% 18%, rgba(13, 148, 136, 0.06), transparent 34%),
+    radial-gradient(circle at 52% 90%, rgba(124, 58, 237, 0.05), transparent 40%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.032) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Animated mechanical wave light strictly along the colorful card outline.
+ * Uses GPU-composited transform: rotate() on a clipped ::before pseudo-element
+ * so text stays razor sharp, battery usage stays low, and rendering never stalls.
+ */
+.wave-outline-card {
+  position: relative;
+  border-radius: 1.125rem;
+  padding: 2px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #cbd5e1;
+  box-shadow: 0 10px 30px -18px rgba(37, 99, 235, 0.22);
+}
+
+.wave-outline-card::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2200px;
+  height: 2200px;
+  margin-left: -1100px;
+  margin-top: -1100px;
+  z-index: 0;
+  background: conic-gradient(
+    from 0deg,
+    #2563eb 0deg,
+    #06b6d4 58deg,
+    #14b8a6 112deg,
+    #7c3aed 176deg,
+    #ec4899 224deg,
+    #0ea5e9 292deg,
+    #2563eb 360deg
+  );
+  animation: mechanical-wave-spin 10s linear infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.wave-outline-card--teal::before {
+  background: conic-gradient(
+    from 0deg,
+    #0d9488 0deg,
+    #2563eb 78deg,
+    #6366f1 154deg,
+    #06b6d4 235deg,
+    #10b981 300deg,
+    #0d9488 360deg
+  );
+  animation-duration: 12s;
+}
+
+.wave-outline-card__inner {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1.125rem - 2px);
+  background: #ffffff;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes mechanical-wave-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes subtle-gear-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes subtle-gear-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes sine-drift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.gear-spin-slow {
+  animation: subtle-gear-spin 42s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.gear-spin-reverse {
+  animation: subtle-gear-spin-reverse 32s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sine-wave-drift {
+  animation: sine-drift 18s linear infinite;
+}
+
+/* KaTeX polish for comfortable reading */
+.katex {
+  font-size: 1.06em;
+  color: inherit;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.45rem 0;
+  margin: 0.5rem 0 !important;
+}
+
+/* Respect user reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .wave-outline-card::before,
+  .gear-spin-slow,
+  .gear-spin-reverse,
+  .sine-wave-drift {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
